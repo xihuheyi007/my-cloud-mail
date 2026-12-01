@@ -14,27 +14,27 @@
         <el-menu-item index="email"
                       :class="route.meta.name === 'email' ? 'choose-item' : ''">
           <Icon icon="hugeicons:mailbox-01" width="20" height="20" />
-          <span class="menu-name" style="margin-left: 16px">{{$t('inbox')}}</span>
+          <span class="menu-name">{{$t('inbox')}}</span>
         </el-menu-item>
         <el-menu-item index="send" v-if="hasPerm('email:send')"
                       :class="route.meta.name === 'send' ? 'choose-item' : ''">
           <Icon icon="cil:send" width="20" height="20" />
-          <span class="menu-name" style="margin-left: 16px">{{$t('sent')}}</span>
+          <span class="menu-name">{{$t('sent')}}</span>
         </el-menu-item>
         <el-menu-item index="draft" v-if="hasPerm('email:send')"
                       :class="route.meta.name === 'draft' ? 'choose-item' : ''">
           <Icon icon="ep:document" width="19" height="19" />
-          <span class="menu-name" style="margin-left: 17px">{{$t('drafts')}}</span>
+          <span class="menu-name">{{$t('drafts')}}</span>
         </el-menu-item>
         <el-menu-item index="star"
                       :class="route.meta.name === 'star' ? 'choose-item' : ''">
           <Icon icon="solar:star-line-duotone" width="20" height="20" />
-          <span class="menu-name" style="margin-left: 16px">{{$t('starred')}}</span>
+          <span class="menu-name">{{$t('starred')}}</span>
         </el-menu-item>
         <el-menu-item index="setting"
                       :class="route.meta.name === 'setting' ? 'choose-item' : ''">
           <Icon icon="fluent:settings-48-regular" width="20" height="20" />
-          <span class="menu-name" style="margin-left: 16px">{{$t('settings')}}</span>
+          <span class="menu-name">{{$t('settings')}}</span>
         </el-menu-item>
         <template v-if="hasManagePerm">
           <div class="manage-title">
@@ -43,32 +43,32 @@
           <el-menu-item index="analysis" v-if="hasPerm('analysis:query')"
                         :class="route.meta.name === 'analysis' ? 'choose-item' : ''">
             <Icon icon="fluent:data-pie-20-regular" width="24" height="24" />
-            <span class="menu-name" style="margin-left: 13px">{{$t('analytics')}}</span>
+            <span class="menu-name">{{$t('analytics')}}</span>
           </el-menu-item>
           <el-menu-item index="user" v-if="hasPerm('user:query')"
                         :class="route.meta.name === 'user' ? 'choose-item' : ''">
             <Icon icon="si:user-alt-2-line" width="20" height="20" />
-            <span class="menu-name" style="margin-left: 16px">{{$t('allUsers')}}</span>
+            <span class="menu-name">{{$t('allUsers')}}</span>
           </el-menu-item>
           <el-menu-item index="all-email" v-if="hasPerm('all-email:query')"
                         :class="route.meta.name === 'all-email' ? 'choose-item' : ''">
             <Icon icon="fluent:mail-list-28-regular" width="22" height="22" />
-            <span class="menu-name" style="margin-left: 15px">{{$t('allMail')}}</span>
+            <span class="menu-name">{{$t('allMail')}}</span>
           </el-menu-item>
           <el-menu-item index="role" v-if="hasPerm('role:query')"
                         :class="route.meta.name === 'role' ? 'choose-item' : ''">
             <Icon icon="fluent:lock-closed-16-regular" width="22" height="22" />
-            <span class="menu-name" style="margin-left: 15px">{{$t('permissions')}}</span>
+            <span class="menu-name">{{$t('permissions')}}</span>
           </el-menu-item>
           <el-menu-item index="reg-key" v-if="hasPerm('reg-key:query')"
                         :class="route.meta.name === 'reg-key' ? 'choose-item' : ''">
             <Icon icon="fluent:fingerprint-20-filled" width="22" height="22" />
-            <span class="menu-name" style="margin-left: 15px">{{$t('inviteCode')}}</span>
+            <span class="menu-name">{{$t('inviteCode')}}</span>
           </el-menu-item>
           <el-menu-item index="sys-setting" v-if="hasPerm('setting:query')"
                         :class="route.meta.name === 'sys-setting' ? 'choose-item' : ''">
             <Icon icon="eos-icons:system-ok-outlined" width="18" height="18" />
-            <span class="menu-name" style="margin-left: 17px">{{$t('SystemSettings')}}</span>
+            <span class="menu-name">{{$t('SystemSettings')}}</span>
           </el-menu-item>
         </template>
       </el-menu>
@@ -192,7 +192,8 @@ function handleSelect(index) {
 
 .manage-title {
   margin-top: 12px;
-  padding-left: 20px;
+  /* 与菜单图标列对齐：item 左边距 12px + 内边距 10px */
+  padding-left: 22px;
   color: #fff;
 }
 
@@ -206,10 +207,10 @@ function handleSelect(index) {
   gap: 12px;
 }
 
+/* 所有图标统一占用 20px 方块，避免 18/19/22/24 不同尺寸导致文字起点漂移 */
 .el-menu-item :deep(.iconify) {
-  width: 24px;
-  display: flex;
-  justify-content: center;
+  width: 20px !important;
+  height: 20px !important;
   flex-shrink: 0;
 }
 
@@ -227,6 +228,9 @@ function handleSelect(index) {
 
 .menu-name {
   user-select: none;
+  flex: 1;
+  min-width: 0;
+  text-align: left;
 }
 
 
