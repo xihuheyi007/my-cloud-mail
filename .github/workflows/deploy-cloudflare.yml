@@ -41,15 +41,15 @@ jobs:
 
     steps:
       - name: 🚚 Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: ⚙ Set up pnpm
-        uses: pnpm/action-setup@v4.1.0
+        uses: pnpm/action-setup@v6
         with:
           version: 9
 
       - name: ⚙ Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: "pnpm"
@@ -260,9 +260,23 @@ jobs:
             exit 1
           fi
 
-      - name: 🗑️ Delete workflow runs
-        uses: GitRML/delete-workflow-runs@main
+      - name: 🗑️ Delete old workflow runs
+        uses: actions/github-script@v8
         continue-on-error: true
         with:
-          retain_days: '1'
-          keep_minimum_runs: '0'
+          script: |
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const cutoff = Date.now() - 24 * 60 * 60 * 1000;
+            const runs = await github.paginate(
+              github.rest.actions.listWorkflowRunsForRepo,
+              { owner, repo, per_page: 100 }
+            );
+            let deleted = 0;
+            for (const run of runs) {
+              if (run.id === context.runId) continue;
+              if (new Date(run.created_at).getTime() > cutoff) continue;
+              await github.rest.actions.deleteWorkflowRun({ owner, repo, run_id: run.id });
+              deleted++;
+            }
+            core.info(`Deleted ${deleted} workflow run(s) older than 1 day.`);
