@@ -25,6 +25,10 @@ export const useUiStore = defineStore('ui', {
                 return state.systemPrefersDark
             }
             return state.themeMode === 'dark'
+        },
+        // 兼容上游 3.6.0 组件中使用的 uiStore.dark
+        dark() {
+            return this.isDark
         }
     },
     actions: {

@@ -27,7 +27,7 @@ html, body {
 }
 
 body {
-    font-family: -apple-system, Inter, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    font-family: Inter, "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", Arial, sans-serif;
     line-height: 1.5;
     color: var(--el-text-color-primary);
     font-size: 14px;
@@ -123,10 +123,13 @@ a:focus:not(:focus-visible),
     --el-color-primary-light-9: #e6f7ff;
 
     --extra-light-fill: #FAFCFF;
+    --settings-page-background: #fafbfc;
     --light-ill: #F5F7FA;
     --light-border: #E4E7ED;
     --header-actions-border: inset 0 -1px 0 0 var(--el-border-color-lighter);
     --aside-background: #001529;
+    --aside-backgound: #191A23;
+    --aside-menu-active-background: #27282D;
     --aside-menu-text: #1f1f1f;
     --aside-menu-hover-text: #1890ff;
     --aside-title-text: #ffffff;
@@ -143,7 +146,9 @@ a:focus:not(:focus-visible),
     --choose-account-background: var(--el-color-primary-light-8);
     --el-text-color-regular: var(--el-text-color-primary);
     --email-scroll-content-color: rgba(25, 41, 59, 0.4);
+    --search-hit-background: #ffe58f;
     --email-hover-background: #F2F6FC;
+    --email-right-click-background: #FDF6EC;
     --login-border: none;
     --form-desc-color: #71717a;
     --login-switch-color: #006be6;
@@ -165,9 +170,13 @@ a:focus:not(:focus-visible),
 
 .dark {
     --extra-light-fill: #191919;
+    --settings-page-background: var(--extra-light-fill);
     --light-ill: #262727;
     --light-border: #414243;
     --aside-background: #141414;
+    --aside-backgound: #141414;
+    --aside-menu-active-background: rgba(255, 255, 255, 0.08);
+    --header-actions-border: inset 0 -1px 0 0 var(--el-border-color-lighter);
     --aside-menu-text: #ffffff;
     --aside-menu-hover-text: #69c0ff;
     --aside-title-text: #ffffff;
@@ -183,7 +192,9 @@ a:focus:not(:focus-visible),
     --aside-right-border: 3px 0 5px #0A0A0A;
     --choose-account-background: #39393A;
     --email-scroll-content-color: rgba(255, 255, 255, 0.3);
+    --search-hit-background: #8a6a12;
     --email-hover-background: #2a2d31;
+    --email-right-click-background: var(--email-hover-background);
     --login-border: none;
     --form-desc-color: #8D9095;
     --login-switch-color: rgb(102, 177, 255);
@@ -256,3 +267,4 @@ html[data-theme-to="light"]::view-transition-old(root) {
     from { clip-path: circle(var(--vt-end-radius, 0px) at var(--vt-x) var(--vt-y)); }
     to   { clip-path: circle(0px at var(--vt-x) var(--vt-y)); }
 }
+

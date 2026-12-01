@@ -2,6 +2,7 @@ import s3Service from './s3-service';
 import settingService from './setting-service';
 import kvObjService from './kv-obj-service';
 import BizError from '../error/biz-error';
+import { publicFileHeaders } from '../utils/att-headers';
 
 const MAX_ATTACHMENT_SIZE = 25 * 1024 * 1024; // 25MB
 
@@ -80,6 +81,46 @@ const r2Service = {
 
 		if (storageType === 'S3') {
 			return await s3Service.getObj(c, key);
+		}
+	},
+
+	/**
+	 * Always returns a Response (or null if missing) so HTTP handlers
+	 * can serve KV / R2 / S3 the same way.
+	 */
+	async toObjResp(c, key) {
+		try {
+			const storageType = await this.storageType(c);
+
+			if (storageType === 'KV') {
+				return await kvObjService.getObj(c, key);
+			}
+
+			if (storageType === 'R2') {
+				const obj = await c.env.r2.get(key);
+				if (!obj) {
+					return null;
+				}
+				return new Response(obj.body, {
+					headers: publicFileHeaders({
+						contentType: obj.httpMetadata?.contentType,
+						contentDisposition: obj.httpMetadata?.contentDisposition
+					})
+				});
+			}
+
+			if (storageType === 'S3') {
+				return await s3Service.getObj(c, key);
+			}
+
+			return null;
+		} catch (e) {
+			const status = e?.$metadata?.httpStatusCode;
+			const code = e?.name || e?.Code || e?.code;
+			if (status === 404 || code === 'NoSuchKey' || code === 'NotFound') {
+				return null;
+			}
+			throw e;
 		}
 	},
 

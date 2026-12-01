@@ -50,65 +50,72 @@ const analysisDao = {
 	},
 
 	async userDayCount(c, diffHours) {
-		const hours = Math.round(Number(diffHours));
-		if (isNaN(hours)) throw new BizError('Invalid timezone offset');
-		const modifier = hours >= 0 ? `+${hours}` : `${hours}`;
+		const { tzMod, tzBack } = this.tzModifiers(diffHours);
 		const { results } = await c.env.db.prepare(`
             SELECT
-                DATE(create_time, ?1 || ' hours') AS date,
+                DATE(create_time, '${tzMod}') AS date,
                 COUNT(*) AS total
             FROM
                 user
             WHERE
-                DATE(create_time, ?1 || ' hours') BETWEEN DATE('now', '-15 days', ?1 || ' hours') AND DATE('now','-1 day', ?1 || ' hours')
+                create_time >= datetime('now', '${tzMod}', 'start of day', '-15 days', '${tzBack}')
+                AND create_time < datetime('now', '${tzMod}', 'start of day', '${tzBack}')
             GROUP BY
-                DATE(create_time, ?1 || ' hours')
+                DATE(create_time, '${tzMod}')
             ORDER BY
                 date ASC
-        `).bind(modifier).all();
+        `).all();
 		return results;
 	},
 
 	async receiveDayCount(c, diffHours) {
-		const hours = Math.round(Number(diffHours));
-		if (isNaN(hours)) throw new BizError('Invalid timezone offset');
-		const modifier = hours >= 0 ? `+${hours}` : `${hours}`;
+		const { tzMod, tzBack } = this.tzModifiers(diffHours);
 		const { results } = await c.env.db.prepare(`
             SELECT
-                DATE(create_time, ?1 || ' hours') AS date,
+                DATE(create_time, '${tzMod}') AS date,
                 COUNT(*) AS total
             FROM
                 email
             WHERE
-			  				DATE(create_time, ?1 || ' hours') BETWEEN DATE('now', '-15 days', ?1 || ' hours') AND DATE('now','-1 day', ?1 || ' hours')
-                AND type = 0
+                type = 0
+                AND create_time >= datetime('now', '${tzMod}', 'start of day', '-15 days', '${tzBack}')
+                AND create_time < datetime('now', '${tzMod}', 'start of day', '${tzBack}')
             GROUP BY
-                DATE(create_time, ?1 || ' hours')
+                DATE(create_time, '${tzMod}')
             ORDER BY
                 date ASC
-        `).bind(modifier).all();
+        `).all();
 		return results;
 	},
 
 	async sendDayCount(c, diffHours) {
-		const hours = Math.round(Number(diffHours));
-		if (isNaN(hours)) throw new BizError('Invalid timezone offset');
-		const modifier = hours >= 0 ? `+${hours}` : `${hours}`;
+		const { tzMod, tzBack } = this.tzModifiers(diffHours);
 		const { results } = await c.env.db.prepare(`
             SELECT
-                DATE(create_time, ?1 || ' hours') AS date,
+                DATE(create_time, '${tzMod}') AS date,
                 COUNT(*) AS total
             FROM
                 email
             WHERE
-			  				DATE(create_time, ?1 || ' hours') BETWEEN DATE('now', '-15 days', ?1 || ' hours') AND DATE('now','-1 day', ?1 || ' hours')
-                AND type = 1
+                type = 1
+                AND create_time >= datetime('now', '${tzMod}', 'start of day', '-15 days', '${tzBack}')
+                AND create_time < datetime('now', '${tzMod}', 'start of day', '${tzBack}')
             GROUP BY
-                DATE(create_time, ?1 || ' hours')
+                DATE(create_time, '${tzMod}')
             ORDER BY
                 date ASC
-        `).bind(modifier).all();
+        `).all();
 		return results;
+	},
+
+	tzModifiers(diffHours) {
+		const hours = Math.round(Number(diffHours));
+		if (Number.isNaN(hours)) {
+			throw new BizError('Invalid timezone offset');
+		}
+		const tzMod = hours >= 0 ? `+${hours} hours` : `${hours} hours`;
+		const tzBack = (-hours) >= 0 ? `+${-hours} hours` : `${-hours} hours`;
+		return { tzMod, tzBack };
 	}
 
 };

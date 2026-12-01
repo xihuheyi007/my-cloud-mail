@@ -14,13 +14,11 @@ app.get('/oss/*', async (c) => {
 	if (!key || key.includes('..') || key.startsWith('/') || key.startsWith('\\')) {
 		return c.json({ code: 400, message: 'Invalid key' }, 400);
 	}
-	const obj = await r2Service.getObj(c, key);
-	return new Response(obj.body, {
-		headers: {
-			'Content-Type': obj.httpMetadata?.contentType || 'application/octet-stream',
-			'Content-Disposition': obj.httpMetadata?.contentDisposition || null
-		}
-	});
+	const resp = await r2Service.toObjResp(c, key);
+	if (!resp) {
+		return c.notFound();
+	}
+	return resp;
 });
 
 

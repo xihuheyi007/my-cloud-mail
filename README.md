@@ -1,115 +1,194 @@
 <p align="center">
     <img src="doc/demo/logo.png" width="80px" />
     <h1 align="center">Cloud Mail</h1>
-    <p align="center">基于 Cloudflare 的简约响应式邮箱服务，支持邮件发送、附件收发 🎉</p>
+    <p align="center"><strong>基于 Cloudflare 的一站式邮箱服务平台</strong></p>
     <p align="center">
-        简体中文 | <a href="/README-en.md" style="margin-left: 5px">English </a>
-    </p>
-    <p align="center">
-        <a href="https://github.com/maillab/cloud-mail/tree/main?tab=MIT-1-ov-file" target="_blank" >
-            <img src="https://img.shields.io/badge/license-MIT-green" />
+        <a href="https://www.cloudflare.com/" target="_blank">
+            <img src="https://img.shields.io/badge/Cloudflare-F38020?labelColor=F38020&amp;color=F38020&amp;logo=cloudflare&amp;logoColor=white" alt="Cloudflare" />
         </a>
         <a href="https://github.com/maillab/cloud-mail/releases" target="_blank" >
-            <img src="https://img.shields.io/github/v/release/maillab/cloud-mail" alt="releases" />
+            <img src="https://img.shields.io/github/v/release/maillab/cloud-mail?logo=github&amp;logoColor=white" alt="releases" />
         </a>
-        <a href="https://github.com/maillab/cloud-mail/issues" >
-            <img src="https://img.shields.io/github/issues/maillab/cloud-mail" alt="issues" />
-        </a>
-        <a href="https://github.com/maillab/cloud-mail/stargazers" target="_blank">
-            <img src="https://img.shields.io/github/stars/maillab/cloud-mail" alt="stargazers" />
-        </a>
-        <a href="https://github.com/maillab/cloud-mail/forks" target="_blank" >
-            <img src="https://img.shields.io/github/forks/maillab/cloud-mail" alt="forks" />
-        </a>
+        <a href="https://github.com/maillab/cloud-mail/tree/main?tab=MIT-1-ov-file" target="_blank" >
+            <img src="https://img.shields.io/badge/license-MIT-green" />
+        </a>  
+    </p>
+    <p align="center" >
+        <a href="https://skymail.ink">在线演示</a> · <a href="https://docs.skymail.ink">部署文档</a> ·
+        <a align="center"><a href="README-en.md">English</a> | 简体中文 | <a href="README-ja.md">日本語</a></a>
     </p>
     <p align="center">
-        <a href="https://trendshift.io/repositories/14418" target="_blank" >
-            <img src="https://trendshift.io/api/badge/repositories/14418" alt="trendshift" >
+        <a href="https://trendshift.io/repositories/20459" target="_blank" >
+            <img src="https://trendshift.io/api/badge/repositories/20459" alt="trendshift" >
+        </a>
+        <a href="https://hellogithub.com/repository/1b1da1f9ae4c4175baa3d762b4e0ba41" target="_blank">
+            <img src="https://api.hellogithub.com/v1/widgets/recommend.svg?rid=1b1da1f9ae4c4175baa3d762b4e0ba41" alt="HelloGitHub" />
         </a>
     </p>
 </p>
 
-> ⚠️ **本项目基于 [maillab/cloud-mail](https://github.com/maillab/cloud-mail) 修改而来，继承其所有功能。**
 
----
+## 项目简介
 
-## 项目修改说明
+只需要一个域名，就可以创建多个不同的邮箱，类似各大邮箱平台，本项目支持部署到 Cloudflare Workers ，降低服务器成本，搭建自己的邮箱服务
 
-本项目对原项目进行了以下 UI 优化：
+## 项目展示
 
-### 🌗 主题模式升级
+| ![](/doc/demo/demo.jpg)  | ![](/doc/demo/demo1.jpg) |
+|--------------------------|--------------------------|
+| ![](/doc/demo/demo2.jpg) | ![](/doc/demo/demo3.jpg) |
 
-- **三种主题模式**：浅色模式 / 深色模式 / 跟随系统
-- **自动切换**：支持监听系统主题偏好，实时响应系统主题变化
-- **持久化保存**：用户选择的主题模式会自动保存
 
-### 📂 侧边栏优化
+## 推荐项目
 
-- **默认折叠**：侧边栏默认折叠为图标模式（60px 宽度）
-- **按需展开**：点击汉堡按钮展开完整菜单
-- **颜色适配**：浅色模式下侧边栏为浅色背景，深色模式下为深色背景
-- **流畅动画**：折叠/展开采用平滑过渡动画
+<table>
+  <tr>
+    <td valign="middle">
+      <a href="https://github.com/pixtalelab/pixtale">
+        <img width="30" src="https://img.022335.xyz/logo.png" alt="Pixtale" align="middle">
+      </a>
+    </td>
+    <td valign="middle">
+      <a href="https://github.com/pixtalelab/pixtale">Pixtale</a>
+    </td>
+    <td valign="middle">
+      一个自托管云存储相册应用
+    </td>
+  </tr>
+</table>
 
-### 🎨 现代 UI 设计
+## 功能介绍
 
-- **卡片式布局**：邮件列表采用现代卡片设计，带圆角和阴影
-- **Hover 效果**：卡片悬停有微妙的阴影提升效果
-- **统一配色**：全部使用 CSS 变量，便于主题切换
+- **💰 低成本使用**： 可部署到 Cloudflare Workers 降低服务器成本
 
-### 🔧 技术改进
+- **💻 响应式设计**：响应式布局自动适配PC和大部分手机端浏览器
 
-- **状态管理重构**：分离桌面端折叠状态与移动端抽屉状态
-- **主题 Composable**：新增 `useTheme.js` 统一管理主题逻辑
-- **代码可维护性**：移除硬编码颜色值，统一使用 CSS 变量
+- **📧 邮件发送**：集成 Cloudflare Email 和 Resend 发送邮件，支持群发
 
----
+- **🛡️ 管理员功能**：可以对用户，邮件进行管理，RABC权限控制对功能及使用资源限制
+
+- **📦 附件收发**：支持收发附件，使用R2对象存储保存和下载文件
+
+- **🔔 邮件推送**：接收邮件后可以转发到TG机器人或其他服务商邮箱
+
+- **📡 开放API**：支持使用API批量生成用户，多条件查询邮件 
+
+- **🔢 验证码识别**：使用Workers AI，自动识别邮件验证码 
+
+- **📈 数据可视化**：使用ECharts对系统数据详情，用户邮件增长可视化显示
+
+- **🎨 个性化设置**：可以自定义网站标题，登录背景，透明度
+
+- **🤖 人机验证**：集成Turnstile人机验证，防止人机批量注册
+
+- **📜 更多功能**：正在开发中...
+
+
+
+## 技术栈
+
+- **平台**：[Cloudflare Workers](https://developers.cloudflare.com/workers/)
+
+- **Web框架**：[Hono](https://hono.dev/)
+
+- **ORM：**[Drizzle](https://orm.drizzle.team/)
+
+- **前端框架**：[Vue3](https://vuejs.org/) 
+
+- **UI框架**：[Element Plus](https://element-plus.org/) 
+
+- **邮件发送：** [Cloudflare Email](https://developers.cloudflare.com/email-service/) / [Resend](https://resend.com/)
+
+- **缓存**：[Cloudflare KV](https://developers.cloudflare.com/kv/)
+
+- **数据库**：[Cloudflare D1](https://developers.cloudflare.com/d1/)
+
+- **文件存储**：[Cloudflare R2](https://developers.cloudflare.com/r2/)
 
 ## 目录结构
 
 ```
 cloud-mail
-├── mail-worker				    # worker后端项目
+├── mail-worker                    # worker后端项目
 │   ├── src
-│   │   ├── api	 			    # api接口层
-│   │   ├── const  			    # 项目常量
-│   │   ├── dao                 # 数据访问层
-│   │   ├── email			    # 邮件处理接收
-│   │   ├── entity			    # 数据库实体
-│   │   ├── error			    # 自定义异常
-│   │   ├── hono			    # web框架配置、拦截器、全局异常等
-│   │   ├── i18n			    # 语言国际化
-│   │   ├── init			    # 数据库缓存初始化
-│   │   ├── model			    # 响应体数据封装
-│   │   ├── security			# 身份权限认证
-│   │   ├── service			    # 业务服务层
-│   │   ├── template			# 消息模板
-│   │   ├── utils			    # 工具类
-│   │   └── index.js			# 入口文件
-│   ├── pageckge.json			# 项目依赖
-│   └── wrangler.toml			# 项目配置
+│   │   ├── api                    # api接口层
+│   │   ├── const                  # 项目常量
+│   │   ├── dao                    # 数据访问层
+│   │   ├── email                  # 邮件处理接收
+│   │   ├── entity                 # 数据库实体
+│   │   ├── error                  # 自定义异常
+│   │   ├── hono                   # web框架配置、拦截器、全局异常等
+│   │   ├── i18n                   # 语言国际化
+│   │   ├── init                   # 数据库缓存初始化
+│   │   ├── model                  # 响应体数据封装
+│   │   ├── security               # 身份权限认证
+│   │   ├── service                # 业务服务层
+│   │   ├── template               # 消息模板
+│   │   ├── utils                  # 工具类
+│   │   └── index.js               # 入口文件
+│   ├── pageckge.json              # 项目依赖
+│   └── wrangler.toml              # 项目配置
 │
-├── mail-vue				    # vue前端项目
+├── mail-vue                       # vue前端项目
 │   ├── src
-│   │   ├── axios 			    # axios配置
-│   │   ├── components			# 自定义组件
-│   │   ├── composables			# 组合式函数（新增 useTheme）
-│   │   ├── echarts			    # echarts组件导入
-│   │   ├── i18n			    # 语言国际化
-│   │   ├── init			    # 入站初始化
-│   │   ├── layout			    # 主体布局组件
-│   │   ├── perm			    # 权限认证
-│   │   ├── request			    # api接口
-│   │   ├── router			    # 路由配置
-│   │   ├── store			    # 全局状态管理
-│   │   ├── utils			    # 工具类
-│   │   ├── views			    # 页面组件
-│   │   ├── app.vue			    # 入口组件
-│   │   ├── main.js			    # 入口js
-│   │   └── style.css			# 全局css
-│   └── package.json			# 项目依赖
-└── env.release					# 项目配置
+│   │   ├── axios                  # axios配置
+│   │   ├── components             # 自定义组件
+│   │   ├── echarts                # echarts组件导入
+│   │   ├── i18n                   # 语言国际化
+│   │   ├── init                   # 入站初始化
+│   │   ├── layout                 # 主体布局组件
+│   │   ├── perm                   # 权限认证
+│   │   ├── request                # api接口
+│   │   ├── router                 # 路由配置
+│   │   ├── store                  # 全局状态管理
+│   │   ├── utils                  # 工具类
+│   │   ├── views                  # 页面组件
+│   │   ├── app.vue                # 入口组件
+│   │   ├── main.js                # 入口js
+│   │   └── style.css              # 全局css
+│   ├── package.json               # 项目依赖
+└── └── env.release                # 项目配置
 ```
 
 ## 许可证
 
-本项目采用 [MIT](LICENSE) 许可证
+本项目采用 [MIT](LICENSE) 许可证	
+
+
+## 交流
+
+[Telegram](https://t.me/cloud_mail_tg)
+
+
+
+
+---
+
+## 本项目（fork）额外修改说明
+
+本项目在原项目基础上做了以下本地化增强（同步上游 v3.6.0 后仍然保留）：
+
+### 主题与外观
+
+- **三种主题模式**：浅色 / 深色 / 跟随系统，切换时带径向动画过渡
+- **自动跟随系统**：监听 \prefers-color-scheme\ 变化并实时响应，选择会持久化保存
+- **统一 CSS 变量**：颜色全部走变量，深色模式下邮件正文（Shadow DOM）、编辑器、图表同步适配
+- **登录页背景**：支持模糊/透明度调节，并新增 \loginDarkenFactor\ 背景压暗系数
+
+### 侧边栏与列表
+
+- 侧边栏桌面端折叠状态与移动端抽屉状态分离，菜单项使用 \-if\ 权限判断避免点击失效
+- 邮件列表行拆分为 \EmailRow.vue\ 组件，配合虚拟滚动提升长列表性能
+- 邮件列表直接显示 AI 识别的验证码，可点击复制
+
+### 安全加固
+
+- 敏感配置（Resend Token、S3 Key、Turnstile Secret、TG Bot Token 等）在接口返回时全部掩码
+- 邮件正文入库/发件前做 HTML 净化（移除 script、内联事件、iframe/form 等）
+- 附件大小与 MIME 类型白名单校验；发送次数使用原子 SQL 自增，避免并发绕过配额
+- \/oss/*\ 增加公共 token 校验与路径穿越防护；\/init\ 改为 POST + JSON secret 传递并限流
+- 数据库迁移采用 \_migration\ 表记录，重复执行安全
+
+### 其他
+
+- 新增 \wrangler-test.jsonc\、\CLAUDE.md\ 等本地开发辅助文件
