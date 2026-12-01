@@ -1,3 +1,12 @@
+# ⚠️ 本地开发占位配置（wrangler dev --config wrangler-dev.toml）
+#
+# 本文件不连接任何线上资源，D1/KV 的 ID 与库名都是占位值：
+#   - wrangler dev            → 全本地模拟（Miniflare），占位值可直接使用
+#   - wrangler dev --remote   → 需要换成你自己账号下的真实 D1/KV ID
+#   - wrangler deploy -c ...  → 禁止用它部署生产
+#
+# 生产部署请使用 wrangler-prod.toml（已 gitignore）或 GitHub Actions。
+
 name = "cloud-mail-dev"
 main = "src/index.js"
 compatibility_date = "2025-06-04"
@@ -11,16 +20,16 @@ ip = "0.0.0.0"
 
 [[d1_databases]]
 binding = "db"
-database_name = "email"
-database_id = "a4c1a63a-6ef5-4e6d-8e8c-b6d9e8feb810"
+database_name = "cloud-mail-dev"                 # 占位：换成你自己的库名
+database_id = "00000000-0000-0000-0000-000000000000"   # 占位：换成你自己的 D1 ID
 
 [[kv_namespaces]]
 binding = "kv"
-id = "2io01d4b299e481b9de060ece9e7785c"
+id = "00000000000000000000000000000000"          # 占位：换成你自己的 KV namespace id
 
 #[[r2_buckets]]
 #binding = "r2"
-#bucket_name = "email"
+#bucket_name = "cloud-mail-dev"
 
 #[ai]
 #binding = "ai"
@@ -49,7 +58,7 @@ new_sqlite_classes = ["MailHub"]
 ai_model = ""
 analysis_cache = false
 orm_log = true
-domain = ["example.com", "example2.com", "example3.com", "example4.com"]
+domain = ["example.com", "example2.com"]
 admin = "admin@example.com"
 password = ""
-jwt_secret = "b7f29a1d-18e2-4d3b-941f-f6b2c97c02fd"
+jwt_secret = "dev-only-not-for-production"
