@@ -2,6 +2,13 @@ name = "${NAME}"
 main = "src/index.js"
 compatibility_date = "2025-06-04"
 
+# 本文件由 GitHub Actions 在部署前用 sed 替换 ${...} 占位符后使用。
+# 3.6.0 起新增的绑定（不要删除）：
+#   - [[durable_objects.bindings]] ws / MailHub  用于 /realtime WebSocket 推送
+#   - [[migrations]] tag = "v1"                  仅首次部署生效，之后不要再改
+#   - [[send_email]] name = "forward"            站内邮件转发到已验证地址
+#   - [triggers] crons = ["0 * * * *"]           每小时跑一次定时任务
+
 [observability]
 enabled = true
 
