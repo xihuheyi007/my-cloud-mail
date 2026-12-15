@@ -56,7 +56,6 @@ orm_log = false
 domain = ["example.com"]
 admin = "admin@example.com"
 password = ""
-jwt_secret = "test-only-not-for-production"
 
 [build]
 command = "pnpm --prefix ../mail-vue install && pnpm --prefix ../mail-vue run build"

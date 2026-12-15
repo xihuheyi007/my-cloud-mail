@@ -27,7 +27,6 @@
 	"vars": {
 		"ai_model": "",
 		"analysis_cache": false,
-		"jwt_secret": "test-secret",
 		"domain": ["example.com"]
 	}
 }

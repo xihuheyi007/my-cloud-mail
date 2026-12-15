@@ -27,3 +27,8 @@ mail-vue/dist
 .venv
 git-tools.js
 mail-worker/wrangler-prod.toml
+.dev.vars
+
+# Local Claude Code state
+.claude/
+CLAUDE.md

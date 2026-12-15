@@ -61,4 +61,3 @@ orm_log = true
 domain = ["example.com", "example2.com"]
 admin = "admin@example.com"
 password = ""
-jwt_secret = "dev-only-not-for-production"
