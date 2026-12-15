@@ -56,4 +56,4 @@ new_sqlite_classes = ["MailHub"]
 #jwt_secret = ""			# JWT secret; any random string
 
 [build]
-command = "pnpm --prefix ../mail-vue install && pnpm --prefix ../mail-vue run build"
+command = "cd ../mail-vue && pnpm install && pnpm run build"
